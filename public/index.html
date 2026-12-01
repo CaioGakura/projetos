@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>BelyStore Admin</title>
+
+  <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+
+  <main class="wrap">
+
+    <!-- CABEÇALHO -->
+
+    <header class="top">
+
+      <div class="logo">B</div>
+
+      <div>
+        <h1>BelyStore <span>Admin</span></h1>
+        <p>Painel privado do proprietário</p>
+      </div>
+
+      <button id="logout" class="btn light hide">
+        Sair
+      </button>
+
+    </header>
+
+
+    <!-- LOGIN DO PROPRIETÁRIO -->
+
+    <section id="login" class="panel login">
+
+      <h2>Acesso do proprietário</h2>
+
+      <p>Digite a senha configurada neste computador.</p>
+
+      <form id="login-form">
+
+        <label for="password">
+          Senha administrativa
+        </label>
+
+        <input
+          id="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
+
+        <button class="btn">
+          Entrar
+        </button>
+
+      </form>
+
+      <p id="login-msg" class="msg"></p>
+
+    </section>
+
+
+    <!-- PAINEL ADMINISTRATIVO -->
+
+    <section id="dashboard" class="hide">
+
+      <div class="notice">
+
+        <b>Painel local protegido</b>
+
+        <span>
+          Ao publicar, o painel envia os dados
+          e as imagens ao GitHub.
+        </span>
+
+      </div>
+
+
+      <!-- CADASTRO DE PRODUTOS -->
+
+      <section class="panel">
+
+        <h2 id="form-title">
+          Cadastrar produto
+        </h2>
+
+        <form id="product-form">
+
+          <label for="name">
+            Nome do produto
+          </label>
+
+          <input
+            id="name"
+            name="name"
+            maxlength="100"
+            placeholder="Ex.: Bolsa feminina"
+            required
+          >
+
+
+          <label for="url">
+            Link de afiliado
+          </label>
+
+          <input
+            id="url"
+            name="url"
+            type="url"
+            placeholder="https://..."
+            required
+          >
+
+
+          <label for="image">
+            Foto do produto
+          </label>
+
+          <input
+            id="image"
+            name="image"
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/gif"
+          >
+
+          <small>
+            JPG, PNG, WEBP ou GIF; até 5 MB.
+            Foto opcional.
+          </small>
+
+
+          <div class="actions">
+
+            <button id="save" class="btn">
+              Publicar produto
+            </button>
+
+            <button
+              id="cancel"
+              type="button"
+              class="btn light hide"
+            >
+              Cancelar edição
+            </button>
+
+          </div>
+
+        </form>
+
+        <p id="form-msg" class="msg"></p>
+
+      </section>
+
+
+      <!-- LISTA DE PRODUTOS -->
+
+      <section class="panel">
+
+        <div class="row">
+
+          <div>
+
+            <h2>Produtos cadastrados</h2>
+
+            <p>
+              Edite ou remova produtos da vitrine.
+            </p>
+
+          </div>
+
+          <button
+            id="refresh"
+            class="btn light"
+          >
+            Atualizar lista
+          </button>
+
+        </div>
+
+        <div id="products" class="products"></div>
+
+      </section>
+
+    </section>
+
+  </main>
+
+
+  <!-- JAVASCRIPT DO PAINEL -->
+
+  <script src="admin.js"></script>
+
+</body>
+
+</html>

@@ -1,35 +1,36 @@
-# BelyStore
 
-Landing page responsiva feita com HTML, CSS e JavaScript.
+# BelyStore Admin — painel local
 
-## Arquivos
-- `index.html`: estrutura da página.
-- `style.css`: cores, aparência e responsividade.
-- `script.js`: cadastro dos produtos e links das redes sociais.
+## Requisitos
 
-## Como cadastrar produtos
-Abra `script.js` e procure por `ÁREA DE CADASTRO`.
-Adicione um bloco para cada produto:
+- Node.js 18 ou superior.
+- Acesso de escrita ao repositório GitHub CaioGakura/projetos.
 
-```js
-{
-  nome: "Nome do produto",
-  link: "https://link-do-produto.com"
-}
-```
+## Instalação
 
-Separe os blocos por vírgula. O link pode ser da Shopee, Mercado Livre, TikTok Shop ou outra plataforma.
+1. Abra esta pasta no VS Code.
+2. No terminal, execute `npm install`.
+3. Copie `.env.example` para um arquivo chamado `.env`.
+4. Preencha o token do GitHub e crie uma senha administrativa forte no `.env`.
+5. Execute `npm start`.
+6. Abra `http://127.0.0.1:3000`.
 
-## Como configurar as redes sociais
-No mesmo arquivo `script.js`, procure por `ÁREA DAS REDES SOCIAIS` e substitua os exemplos pelos links reais dos seus perfis.
-Para o WhatsApp, use o formato `https://wa.me/55DDDNUMERO`, com código do país, DDD e número, sem espaços ou símbolos.
+## Token GitHub
 
-## Como publicar gratuitamente no GitHub Pages
-1. Envie `index.html`, `style.css`, `script.js` e `README.md` para a raiz do repositório.
-2. No GitHub, abra o repositório e vá em **Settings**.
-3. Entre em **Pages**.
-4. Em **Build and deployment**, escolha **Deploy from a branch**.
-5. Selecione a branch `main` e a pasta `/ (root)`, depois clique em **Save**.
-6. Aguarde a publicação. O GitHub mostrará o endereço público da página na seção Pages.
+Crie um Fine-grained Personal Access Token limitado ao repositório `projetos`, com permissão Contents: Read and write.
 
-Sempre que alterar os produtos ou os links no `script.js`, envie a atualização ao GitHub para que o site publicado receba as mudanças.
+Guarde-o somente no `.env`.
+
+Nunca envie o `.env` ao GitHub nem cole o token no HTML ou JavaScript do navegador.
+
+O servidor escuta apenas em `127.0.0.1`.
+
+## Publicação
+
+O painel cria/atualiza `data/products.json` e salva as imagens em `imagens/produtos/` no branch `main`.
+
+Cada ação cria commits no GitHub.
+
+A vitrine pública precisa buscar o arquivo `data/products.json`.
+
+Consulte `INTEGRACAO-SITE.md` para a alteração necessária no JavaScript e CSS público.
