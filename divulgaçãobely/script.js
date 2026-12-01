@@ -16,16 +16,19 @@ const produtos = [
 
   {
     nome: "Exemplo de produto da Shopee",
+    imagem: "imagens/bolsa.jpg",
     link: "https://www.shopee.com.br/"
   },
 
   {
     nome: "Exemplo de produto do Mercado Livre",
+    imagem: "imagens/bolsa.jpg",
     link: "https://www.mercadolivre.com.br/"
   },
 
   {
     nome: "Exemplo de produto do TikTok Shop",
+    imagem: "imagens/bolsa.jpg",
     link: "https://www.tiktok.com/shop"
   }
 
